@@ -1091,7 +1091,7 @@ with st.sidebar:
     
     num_questions = st.slider("Number of Questions", min_value=5, max_value=min(200, len(df[df["subject"] == selected_subject])), value=40, step=5)
     
-    start_button = st.button("🚀 Start Exam", type="primary", use_container_width=True)
+    start_button = st.button("Start Exam", type="primary", use_container_width=True)
     
     st.divider()
     
@@ -1101,7 +1101,7 @@ with st.sidebar:
                 del st.session_state[k]
         st.rerun()
     
-    if st.button("🚪 Logout", use_container_width=True):
+    if st.button("Logout", use_container_width=True):
         for key in list(st.session_state.keys()):
             del st.session_state[key]
         st.rerun()
@@ -1216,7 +1216,7 @@ if start_button or ("selected_subject" in st.session_state and st.session_state.
                 st.session_state.index += 1
                 st.rerun()
         with col3:
-            if st.button("📋 Submit Exam", type="primary"):
+            if st.button("Submit Exam", type="primary"):
                 st.session_state.submitted = True
                 st.rerun()
         
@@ -1237,7 +1237,7 @@ if start_button or ("selected_subject" in st.session_state and st.session_state.
     if st.session_state.get("submitted", False) and "questions" in st.session_state:
         questions = st.session_state.questions
         score = 0
-        st.title("📊 Final Results")
+        st.title(" Final Results")
         
         for i, q in enumerate(questions):
             if st.session_state.answers[i] == q["answer"]:
@@ -1283,7 +1283,7 @@ else:
     st.info("👈 Select a subject from the sidebar and click 'Start Exam' to begin!")
     
     # Show some stats
-    st.subheader("📊 Available Questions by Subject")
+    st.subheader("Available Questions by Subject")
     for subject in subjects:
         count = len(df[df["subject"] == subject])
         st.metric(subject, f"{count} questions")
