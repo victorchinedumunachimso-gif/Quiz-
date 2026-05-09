@@ -111,8 +111,17 @@ st.markdown("""
         margin: 0.2rem;
         font-weight: bold;
     }
+
+    .md-nav__source {
+    display: none;
+}
+.md-content__button {
+    display: none;  /* Hides edit button */
+}
 </style>
 """, unsafe_allow_html=True)
+
+
 
 # -----------------------------
 # LOGIN
